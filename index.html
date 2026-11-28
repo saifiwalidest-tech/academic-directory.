@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل النشر الأكاديمي الذكي | المجلات العلمية ودور النشر</title>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            academic: {
+              950: '#0a1628',
+              900: '#0f2547',
+              800: '#17386b',
+              700: '#1e4a8f',
+              600: '#2563eb',
+              100: '#dbeafe',
+              50: '#eff6ff',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-blue-900">
+
+  <!-- Top Academic Header & Hero Search -->
+  <header class="bg-gradient-to-bl from-academic-950 via-academic-900 to-academic-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">دليل النشر الأكاديمي الذكي</h1>
+            <p class="text-xs sm:text-sm text-blue-200">محرك البحث والمقارنة للمجلات العلمية ودور النشر (الجزائر والعالم العربي)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="btnViewAll" onclick="setViewMode('all')" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white text-academic-900 shadow-sm">
+            الكل (<span id="totalCountBadge">0</span>)
+          </button>
+          <button id="btnViewFav" onclick="setViewMode('favorites')" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-rose-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+            </svg>
+            المفضلة (<span id="favCountBadge">0</span>)
+          </button>
+          <button onclick="openAddModal()" class="px-4 py-2 rounded-lg text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span class="hidden sm:inline">إضافة مجلة / دار نشر</span>
+            <span class="sm:hidden">إضافة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="mt-6 max-w-4xl mx-auto">
+        <div class="relative flex items-center">
+          <span class="absolute right-4 text-slate-400 pointer-events-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث باسم المجلة، دار النشر، الجامعة، التخصص، أو كلمات مفتاحية (مثال: ASJP، اقتصاد، Scopus، كتاب)..."
+            class="w-full pr-12 pl-12 py-3.5 sm:py-4 rounded-xl bg-white text-slate-800 placeholder-slate-400 shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-400/40 text-sm sm:text-base"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-4 text-slate-400 hover:text-slate-600 p-1" title="مسح البحث">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-blue-100/90">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            نشر مجاني: <strong id="statFree" class="text-white">0</strong>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            مدفوع الرسوم: <strong id="statPaid" class="text-white">0</strong>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            مجاني بشروط: <strong id="statConditional" class="text-white">0</strong>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-300"></span>
+            منصة ASJP / الجزائر: <strong id="statAsjp" class="text-white">0</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+    <!-- Mobile Filter Toggle -->
+    <div class="lg:hidden mb-4 flex items-center justify-between gap-3">
+      <button onclick="toggleMobileFilters()" class="flex-1 py-2.5 px-4 bg-white border border-slate-200 rounded-xl shadow-sm font-semibold text-sm text-slate-700 flex items-center justify-center gap-2">
+        <svg class="w-5 h-5 text-academic-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+        </svg>
+        تصفية النتائج المتقدمة
+        <span id="mobileFilterCount" class="hidden px-2 py-0.5 text-xs rounded-full bg-academic-700 text-white">0</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      <!-- Sidebar Filters -->
+      <aside id="filtersSidebar" class="hidden lg:block w-full lg:w-72 shrink-0 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+          <h2 class="font-bold text-slate-800 flex items-center gap-2">
+            <svg class="w-5 h-5 text-academic-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            الفلاتر المتقدمة
+          </h2>
+          <button onclick="resetAllFilters()" class="text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline">
+            إعادة تعيين
+          </button>
+        </div>
+
+        <div id="filterGroupsContainer" class="space-y-5 text-sm"></div>
+      </aside>
+
+      <!-- Results Section -->
+      <section class="flex-1 w-full min-w-0">
+        <!-- Toolbar -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm text-slate-600">
+            عرض <strong id="shownCount" class="text-academic-900">0</strong> من أصل <strong id="allFilteredBaseCount" class="text-academic-900">0</strong> جهة نشر
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="text-xs sm:text-sm text-slate-500 font-medium">ترتيب حسب:</label>
+            <select id="sortSelect" onchange="renderResults()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="default">الافتراضي (الأكثر صلة)</option>
+              <option value="fastest">الأسرع تحكيماً (الأقل يوماً)</option>
+              <option value="rank">التصنيف الأكاديمي (A أولاً)</option>
+              <option value="name">الاسم (أبجدياً)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div id="activeChips" class="hidden flex-wrap gap-2 mb-4"></div>
+
+        <!-- Cards Grid -->
+        <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-1">لا توجد نتائج مطابقة</h3>
+          <p class="text-sm text-slate-500 mb-4">جرّب تعديل كلمات البحث أو إزالة بعض الفلاتر المحددة.</p>
+          <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-academic-700 hover:bg-academic-800 text-white text-sm font-semibold transition">
+            عرض جميع المجلات ودور النشر
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Comparison Bar -->
+  <div id="compareBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-4xl bg-academic-950 text-white rounded-2xl shadow-2xl border border-white/15 px-4 py-3 sm:px-6 sm:py-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm font-bold text-blue-200 ml-1">للمقارنة (<span id="compareCount">0</span>/3):</span>
+        <div id="compareChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex items-center gap-2 mr-auto">
+        <button onclick="clearCompare()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition">
+          مسح
+        </button>
+        <button id="openCompareBtn" onclick="openCompareModal()" disabled class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-white transition">
+          قارن الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-xl border border-white/10 transition-all"></div>
+
+  <!-- Modal 1: Comparison Table Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-academic-900 text-white flex items-center justify-between">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+          </svg>
+          جدول المقارنة الأكاديمية
+        </h3>
+        <button onclick="closeModal('compareModal')" class="text-white/80 hover:text-white p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="compareTableContainer" class="p-6 overflow-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Template Preview & Download Modal -->
+  <div id="templateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-academic-900 text-white flex items-center justify-between">
+        <h3 id="templateModalTitle" class="text-base sm:text-lg font-bold">قالب النشر الإرشادي</h3>
+        <button onclick="closeModal('templateModal')" class="text-white/80 hover:text-white p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="templateModalBody" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+        <button onclick="closeModal('templateModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">إغلاق</button>
+        <button id="downloadTemplateBtn" class="px-5 py-2 rounded-xl text-sm font-bold bg-academic-700 hover:bg-academic-800 text-white shadow-sm transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          تحميل القالب (.doc)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add New Journal / Publisher Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-academic-900 text-white flex items-center justify-between">
+        <h3 class="text-lg font-bold">إضافة مجلة علمية أو دار نشر جديدة</h3>
+        <button onclick="closeModal('addModal')" class="text-white/80 hover:text-white p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="addEntryForm" onsubmit="handleAddEntry(event)" class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">اسم المجلة أو دار النشر *</label>
+            <input name="name" required type="text" placeholder="مثال: مجلة الدراسات المالية" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">الجهة المصدرة (جامعة/مخبر/دار) *</label>
+            <input name="issuer" required type="text" placeholder="مثال: جامعة الجزائر 3" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">نوع النشر *</label>
+            <select name="type" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="مقال علمي محكم">مقال علمي محكم</option>
+              <option value="كتاب أكاديمي/جماعي">كتاب أكاديمي/جماعي</option>
+              <option value="أعمال ملتقى">أعمال ملتقى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">تكلفة النشر *</label>
+            <select name="cost" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="مجاني بالكامل">مجاني بالكامل</option>
+              <option value="مدفوع الرسوم">مدفوع الرسوم</option>
+              <option value="مجاني بشروط">مجاني بشروط</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">تفاصيل الرسوم (اختياري)</label>
+            <input name="feeDetails" type="text" placeholder="مثال: مجاني (0 دج) أو 150$" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">التصنيف الأكاديمي *</label>
+            <select name="classification" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="صنف A">صنف A</option>
+              <option value="صنف B">صنف B</option>
+              <option value="صنف C">صنف C</option>
+              <option value="دولي Scopus/WoS">دولي Scopus/WoS</option>
+              <option value="دار نشر وطنية/دولية">دار نشر وطنية/دولية</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">المجال المعرفي *</label>
+            <select name="domain" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="العلوم الاقتصادية والتجارية والتسيير">العلوم الاقتصادية والتجارية والتسيير</option>
+              <option value="العلوم الإنسانية والاجتماعية">العلوم الإنسانية والاجتماعية</option>
+              <option value="الحقوق والعلوم السياسية">الحقوق والعلوم السياسية</option>
+              <optio
