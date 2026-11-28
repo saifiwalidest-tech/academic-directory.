@@ -344,4 +344,1081 @@
               <option value="العلوم الاقتصادية والتجارية والتسيير">العلوم الاقتصادية والتجارية والتسيير</option>
               <option value="العلوم الإنسانية والاجتماعية">العلوم الإنسانية والاجتماعية</option>
               <option value="الحقوق والعلوم السياسية">الحقوق والعلوم السياسية</option>
-              <optio
+              <option value="تخصصات أخرى">تخصصات أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">لغة النشر *</label>
+            <select name="language" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="العربية">العربية</option>
+              <option value="الإنجليزية">الإنجليزية</option>
+              <option value="الفرنسية">الفرنسية</option>
+              <option value="متعدد اللغات">متعدد اللغات</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">النطاق الجغرافي *</label>
+            <select name="scope" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="الجزائر - منصة ASJP">الجزائر - منصة ASJP</option>
+              <option value="الوطن العربي">الوطن العربي</option>
+              <option value="دولي">دولي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">متوسط مدة التحكيم (بالأيام) *</label>
+            <input name="reviewDays" required type="number" min="1" max="365" value="45" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">الرابط الرسمي للمجلة / الإرسال *</label>
+          <input name="url" required type="url" placeholder="https://www.asjp.cerist.dz/en/PresentationRevue/..." class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-left" dir="ltr" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">شروط القبول الأساسية وملاحظات</label>
+          <textarea name="conditions" rows="2" placeholder="مثال: نسبة اقتباس أقل من 15%، التزام بقالب IMRAD، التهميش APA..." class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">كلمات مفتاحية (مفصولة بفاصلة)</label>
+          <input name="keywords" type="text" placeholder="مثال: مالية، حوكمة، ASJP، مجاني" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('addModal')" class="px-4 py-2 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition">إغلاق</button>
+          <button type="submit" class="px-6 py-2 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">حفظ وإضافة للدليل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      دليل النشر الأكاديمي الذكي — صُمم لدعم الباحثين في الجزائر والعالم العربي | تُحفظ المفضلة والإضافات محلياً في متصفحك.
+    </div>
+  </footer>
+
+  <!-- Application Script -->
+  <script>
+    const DEFAULT_DATA = [
+      {
+        id: 'asjp-baheth-eq',
+        name: 'مجلة الباحث الاقتصادي',
+        issuer: 'جامعة 20 أوت 1955 - سكيكدة',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني (0 دج)',
+        classification: 'صنف A',
+        domain: 'العلوم الاقتصادية والتجارية والتسيير',
+        language: 'متعدد اللغات',
+        languagesList: 'العربية، الفرنسية، الإنجليزية',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 60,
+        url: 'https://www.asjp.cerist.dz/en/PresentationRevue/136',
+        conditions: 'الالتزام بقالب المجلة على ASJP، نسبة استلال أقل من 15%، التهميش وفق نظام APA.',
+        keywords: ['ASJP', 'اقتصاد', 'تسيير', 'مالية', 'سكيكدة', 'صنف A', 'مجاني'],
+      },
+      {
+        id: 'asjp-ouargla-hum',
+        name: 'مجلة العلوم الإنسانية والاجتماعية',
+        issuer: 'جامعة قاصدي مرباح - ورقلة',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني (0 دج)',
+        classification: 'صنف B',
+        domain: 'العلوم الإنسانية والاجتماعية',
+        language: 'العربية',
+        languagesList: 'العربية (مع ملخص إنجليزي)',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 45,
+        url: 'https://www.asjp.cerist.dz/en/PresentationRevue/46',
+        conditions: 'أصالة البحث وعدم نشره سابقاً، مراجعة لغوية سليمة، صفحة غلاف منفصلة.',
+        keywords: ['ASJP', 'علوم إنسانية', 'اجتماع', 'ورقلة', 'صنف B'],
+      },
+      {
+        id: 'asjp-algiers1-law',
+        name: 'المجلة الجزائرية للعلوم القانونية والسياسية',
+        issuer: 'كلية الحقوق - جامعة الجزائر 1',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني (0 دج)',
+        classification: 'صنف A',
+        domain: 'الحقوق والعلوم السياسية',
+        language: 'متعدد اللغات',
+        languagesList: 'العربية، الفرنسية، الإنجليزية',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 75,
+        url: 'https://www.asjp.cerist.dz/en/PresentationRevue/35',
+        conditions: 'دراسة قانونية معمقة، التزام الصرامة المنهجية، تحكيم مزدوج سري.',
+        keywords: ['حقوق', 'قانون', 'علوم سياسية', 'الجزائر 1', 'ASJP', 'صنف A'],
+      },
+      {
+        id: 'asjp-chlef-na',
+        name: 'مجلة اقتصاديات شمال إفريقيا',
+        issuer: 'جامعة حسيبة بن بوعلي - الشلف',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني (0 دج)',
+        classification: 'صنف A',
+        domain: 'العلوم الاقتصادية والتجارية والتسيير',
+        language: 'متعدد اللغات',
+        languagesList: 'العربية، الفرنسية، الإنجليزية',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 50,
+        url: 'https://www.asjp.cerist.dz/en/PresentationRevue/2',
+        conditions: 'أولوية للأبحاث التطبيقية والقياسية، عدد الصفحات بين 12 و20 صفحة.',
+        keywords: ['اقتصاد', 'شمال إفريقيا', 'الشلف', 'قياس اقتصادي', 'ASJP'],
+      },
+      {
+        id: 'asjp-oeb-studies',
+        name: 'مجلة دراسات في العلوم الإنسانية والاجتماعية',
+        issuer: 'جامعة العربي بن مهيدي - أم البواقي',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني (0 دج)',
+        classification: 'صنف C',
+        domain: 'العلوم الإنسانية والاجتماعية',
+        language: 'العربية',
+        languagesList: 'العربية',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 35,
+        url: 'https://www.asjp.cerist.dz',
+        conditions: 'مفتوحة لطلبة الدكتوراه والباحثين، سرعة في الرد الأولي، تنسيق Word قياسي.',
+        keywords: ['أم البواقي', 'دكتوراه', 'علوم إنسانية', 'صنف C', 'ASJP'],
+      },
+      {
+        id: 'asjp-emir-law',
+        name: 'مجلة المعيار للدراسات القانونية والشرعية',
+        issuer: 'جامعة الأمير عبد القادر - قسنطينة',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني (0 دج)',
+        classification: 'صنف B',
+        domain: 'الحقوق والعلوم السياسية',
+        language: 'العربية',
+        languagesList: 'العربية',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 40,
+        url: 'https://www.asjp.cerist.dz',
+        conditions: 'أبحاث في القانون المقارن والفقه الإسلامي، توثيق كامل للمصادر.',
+        keywords: ['قانون', 'شريعة', 'قسنطينة', 'المعيار', 'صنف B'],
+      },
+      {
+        id: 'pub-khaldounia',
+        name: 'دار الخلدونية للنشر والتوزيع',
+        issuer: 'دار نشر أكاديمية مستقلة - الجزائر العاصمة',
+        type: 'كتاب أكاديمي/جماعي',
+        cost: 'مدفوع الرسوم',
+        feeDetails: 'تُحدد حسب عدد الصفحات والنسخ (ابتداءً من 45,000 دج)',
+        classification: 'دار نشر وطنية/دولية',
+        domain: 'العلوم الإنسانية والاجتماعية',
+        language: 'العربية',
+        languagesList: 'العربية، الفرنسية',
+        scope: 'الوطن العربي',
+        reviewDays: 25,
+        url: 'https://www.alkhaldounia.com',
+        conditions: 'إرسال مخطوط الكتاب بصيغة Word + السيرة الذاتية؛ توفر رقم إيداع قانوني ISBN وتوزيع في المعارض الدولية.',
+        keywords: ['كتاب', 'دار الخلدونية', 'نشر كتب', 'ISBN', 'الجزائر'],
+      },
+      {
+        id: 'pub-arab-center',
+        name: 'المركز العربي للأبحاث ودراسة السياسات',
+        issuer: 'مؤسسة بحثية ودار نشر - الدوحة / بيروت',
+        type: 'كتاب أكاديمي/جماعي',
+        cost: 'مجاني بالكامل',
+        feeDetails: 'مجاني بالكامل + مكافأة مالية للمؤلف عند القبول',
+        classification: 'دار نشر وطنية/دولية',
+        domain: 'العلوم الإنسانية والاجتماعية',
+        language: 'العربية',
+        languagesList: 'العربية',
+        scope: 'الوطن العربي',
+        reviewDays: 90,
+        url: 'https://www.dohainstitute.org',
+        conditions: 'تحكيم علمي صارم من لجنتين، ألا يكون الكتاب منشوراً أو مستلاً حرفياً دون معالجة أكاديمية.',
+        keywords: ['كتب', 'المركز العربي', 'سياسة', 'فلسفة', 'تاريخ', 'مجاني'],
+      },
+      {
+        id: 'arab-admin-journal',
+        name: 'المجلة العربية للإدارة (AJA)',
+        issuer: 'المنظمة العربية للتنمية الإدارية - جامعة الدول العربية',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بشروط',
+        feeDetails: 'مجاني لأعضاء هيئات التدريس في بعض البرامج / رسوم تحكيم رمزية في حالات أخرى',
+        classification: 'صنف B',
+        domain: 'العلوم الاقتصادية والتجارية والتسيير',
+        language: 'العربية',
+        languagesList: 'العربية (ملخص بالإنجليزية)',
+        scope: 'الوطن العربي',
+        reviewDays: 60,
+        url: 'https://aja.arado.org',
+        conditions: 'أبحاث الإدارة العامة والأعمال، نسبة تشابه أقل من 15%، تحكيم مزدوج.',
+        keywords: ['إدارة', 'جامعة الدول العربية', 'اقتصاد', 'تسيير'],
+      },
+      {
+        id: 'springer-books-oa',
+        name: 'Springer Nature (سلاسل الكتب الأكاديمية و LNCS)',
+        issuer: 'Springer Nature Publishing - ألمانيا / دولي',
+        type: 'كتاب أكاديمي/جماعي',
+        cost: 'مدفوع الرسوم',
+        feeDetails: 'مجاني للنشر التقليدي (Subscription) / رسوم Open Access للكتب تصل إلى 8,000€',
+        classification: 'دولي Scopus/WoS',
+        domain: 'تخصصات أخرى',
+        language: 'الإنجليزية',
+        languagesList: 'الإنجليزية',
+        scope: 'دولي',
+        reviewDays: 45,
+        url: 'https://www.springer.com/gp/authors-editors/book-authors-editors',
+        conditions: 'تقديم مقترح كتاب (Book Proposal) باللغة الإنجليزية، فهرسة Scopus و Web of Science.',
+        keywords: ['Springer', 'Scopus', 'كتاب جماعي', 'LNCS', 'إعلام آلي', 'هندسة'],
+      },
+      {
+        id: 'elsevier-heliyon',
+        name: 'Elsevier – Heliyon (متعددة التخصصات)',
+        issuer: 'Elsevier B.V. - هولندا / دولي',
+        type: 'مقال علمي محكم',
+        cost: 'مدفوع الرسوم',
+        feeDetails: 'رسوم نشر APC حوالي 2,100$ (تخفيضات للدول النامية أحياناً)',
+        classification: 'دولي Scopus/WoS',
+        domain: 'تخصصات أخرى',
+        language: 'الإنجليزية',
+        languagesList: 'الإنجليزية',
+        scope: 'دولي',
+        reviewDays: 35,
+        url: 'https://www.cell.com/heliyon/home',
+        conditions: 'منهجية علمية سليمة، بيانات متاحة، لغة إنجليزية أكاديمية محررة بدقة.',
+        keywords: ['Elsevier', 'Scopus', 'WoS', 'Q1', 'Q2', 'علوم', 'طب', 'هندسة'],
+      },
+      {
+        id: 'ieee-access',
+        name: 'IEEE Access',
+        issuer: 'معهد مهندسي الكهرباء والإلكترونيات (IEEE)',
+        type: 'مقال علمي محكم',
+        cost: 'مدفوع الرسوم',
+        feeDetails: 'رسوم نشر APC: 1,995$ (خصم 20% لأعضاء IEEE)',
+        classification: 'دولي Scopus/WoS',
+        domain: 'تخصصات أخرى',
+        language: 'الإنجليزية',
+        languagesList: 'الإنجليزية',
+        scope: 'دولي',
+        reviewDays: 28,
+        url: 'https://ieeeaccess.ieee.org',
+        conditions: 'تحكيم سريع (4 إلى 6 أسابيع)، أبحاث الهندسة، الذكاء الاصطناعي، والإعلام الآلي.',
+        keywords: ['IEEE', 'Scopus', 'ذكاء اصطناعي', 'هندسة', 'سريع'],
+      },
+      {
+        id: 'emerald-jiabr',
+        name: 'Emerald – Journal of Islamic Accounting & Business Research',
+        issuer: 'Emerald Group Publishing - المملكة المتحدة',
+        type: 'مقال علمي محكم',
+        cost: 'مجاني بشروط',
+        feeDetails: 'مجاني تماماً في مسار الاشتراك التقليدي / مدفوع فقط إذا اخترت Open Access',
+        classification: 'دولي Scopus/WoS',
+        domain: 'العلوم الاقتصادية والتجارية والتسيير',
+        language: 'الإنجليزية',
+        languagesList: 'الإنجليزية',
+        scope: 'دولي',
+        reviewDays: 70,
+        url: 'https://www.emeraldgrouppublishing.com/journal/jiabr',
+        conditions: 'أبحاث المالية الإسلامية والمحاسبة، قالب Emerald المعتمد، تحكيم دولي صارم.',
+        keywords: ['Emerald', 'Scopus', 'مالية إسلامية', 'محاسبة', 'مجاني'],
+      },
+      {
+        id: 'conf-setif-digital',
+        name: 'الملتقى الدولي: التحول الرقمي والاقتصاد المعرفي',
+        issuer: 'مخبر الدراسات الاقتصادية والرقمية - جامعة سطيف 1',
+        type: 'أعمال ملتقى',
+        cost: 'مجاني بشروط',
+        feeDetails: 'مجاني للمشاركة عن بعد (Online) / رسوم رمزية للإقامة عند الحضور',
+        classification: 'دار نشر وطنية/دولية',
+        domain: 'العلوم الاقتصادية والتجارية والتسيير',
+        language: 'متعدد اللغات',
+        languagesList: 'العربية، الفرنسية، الإنجليزية',
+        scope: 'الجزائر - منصة ASJP',
+        reviewDays: 20,
+        url: 'https://www.univ-setif.dz',
+        conditions: 'إرسال ملخص ثم مداخلة كاملة، تُنشر أفضل الأوراق في عدد خاص بمجلة مصنفة.',
+        keywords: ['ملتقى', 'مؤتمر', 'سطيف', 'تحول رقمي', 'اقتصاد معرفي'],
+      },
+      {
+        id: 'conf-ieee-icai',
+        name: 'IEEE International Conference on AI & Applications (ICAI)',
+        issuer: 'IEEE Conference Proceedings',
+        type: 'أعمال ملتقى',
+        cost: 'مدفوع الرسوم',
+        feeDetails: 'رسوم تسجيل المؤتمر: 250$ للطلبة / 400$ للباحثين',
+        classification: 'دولي Scopus/WoS',
+        domain: 'تخصصات أخرى',
+        language: 'الإنجليزية',
+        languagesList: 'الإنجليزية',
+        scope: 'دولي',
+        reviewDays: 25,
+        url: 'https://ieeexplore.ieee.org',
+        conditions: 'ورقة بحثية من 6 صفحات بقالب IEEE ذي العمودين، تُفهرس في IEEE Xplore و Scopus.',
+        keywords: ['IEEE', 'مؤتمر', 'ملتقى', 'Scopus', 'ذكاء اصطناعي'],
+      },
+    ];
+
+    const FILTER_CONFIG = [
+      {
+        key: 'type',
+        label: 'نوع النشر',
+        options: ['مقال علمي محكم', 'كتاب أكاديمي/جماعي', 'أعمال ملتقى'],
+      },
+      {
+        key: 'cost',
+        label: 'تكلفة النشر',
+        options: ['مجاني بالكامل', 'مدفوع الرسوم', 'مجاني بشروط'],
+      },
+      {
+        key: 'classification',
+        label: 'التصنيف الأكاديمي (DGRSDT)',
+        options: ['صنف A', 'صنف B', 'صنف C', 'دولي Scopus/WoS', 'دار نشر وطنية/دولية'],
+      },
+      {
+        key: 'domain',
+        label: 'المجال المعرفي',
+        options: [
+          'العلوم الاقتصادية والتجارية والتسيير',
+          'العلوم الإنسانية والاجتماعية',
+          'الحقوق والعلوم السياسية',
+          'تخصصات أخرى',
+        ],
+      },
+      {
+        key: 'language',
+        label: 'لغة النشر',
+        options: ['العربية', 'الإنجليزية', 'الفرنسية', 'متعدد اللغات'],
+      },
+      {
+        key: 'scope',
+        label: 'النطاق الجغرافي',
+        options: ['الجزائر - منصة ASJP', 'الوطن العربي', 'دولي'],
+      },
+    ];
+
+    const STORAGE_KEYS = {
+      FAVORITES: 'dalil_favorites_v1',
+      CUSTOM_ENTRIES: 'dalil_custom_entries_v1',
+    };
+
+    let customEntries = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ENTRIES) || '[]');
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]');
+    let compareIds = [];
+    let viewMode = 'all';
+    let searchQuery = '';
+    let activeFilters = {
+      type: [],
+      cost: [],
+      classification: [],
+      domain: [],
+      language: [],
+      scope: [],
+    };
+
+    function getAllEntries() {
+      return [...customEntries, ...DEFAULT_DATA];
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(favorites));
+    }
+
+    function saveCustomEntries() {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_ENTRIES, JSON.stringify(customEntries));
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function getCostStyle(cost) {
+      if (cost === 'مجاني بالكامل') {
+        return {
+          badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          bar: 'bg-emerald-500',
+        };
+      }
+      if (cost === 'مدفوع الرسوم') {
+        return {
+          badge: 'bg-orange-100 text-orange-800 border-orange-200',
+          bar: 'bg-orange-500',
+        };
+      }
+      return {
+        badge: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+        bar: 'bg-cyan-500',
+      };
+    }
+
+    function getRankScore(classification) {
+      const order = {
+        'دولي Scopus/WoS': 1,
+        'صنف A': 2,
+        'صنف B': 3,
+        'صنف C': 4,
+        'دار نشر وطنية/دولية': 5,
+      };
+      return order[classification] || 99;
+    }
+
+    function renderFilterSidebar() {
+      const container = document.getElementById('filterGroupsContainer');
+      container.innerHTML = FILTER_CONFIG.map(
+        (group) => `
+        <div class="border-b border-slate-100 pb-4 last:border-b-0 last:pb-0">
+          <h3 class="font-bold text-slate-800 mb-2.5 text-xs uppercase tracking-wide">${escapeHtml(group.label)}</h3>
+          <div class="space-y-1.5">
+            ${group.options
+              .map((opt) => {
+                const checked = activeFilters[group.key].includes(opt) ? 'checked' : '';
+                return `
+                <label class="flex items-center gap-2.5 cursor-pointer group py-0.5">
+                  <input
+                    type="checkbox"
+                    ${checked}
+                    onchange="toggleFilter('${group.key}', '${escapeHtml(opt)}')"
+                    class="w-4 h-4 rounded border-slate-300 text-academic-700 focus:ring-academic-600 cursor-pointer"
+                  />
+                  <span class="text-slate-600 group-hover:text-academic-900 text-xs sm:text-sm transition">${escapeHtml(opt)}</span>
+                </label>
+              `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `
+      ).join('');
+    }
+
+    function toggleFilter(key, value) {
+      const list = activeFilters[key];
+      const idx = list.indexOf(value);
+      if (idx === -1) {
+        list.push(value);
+      } else {
+        list.splice(idx, 1);
+      }
+      renderResults();
+    }
+
+    function resetAllFilters() {
+      Object.keys(activeFilters).forEach((k) => (activeFilters[k] = []));
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderFilterSidebar();
+      renderResults();
+    }
+
+    function toggleMobileFilters() {
+      const sidebar = document.getElementById('filtersSidebar');
+      sidebar.classList.toggle('hidden');
+    }
+
+    function getFilteredEntries() {
+      const all = getAllEntries();
+      const q = searchQuery.trim().toLowerCase();
+
+      return all.filter((item) => {
+        if (viewMode === 'favorites' && !favorites.includes(item.id)) return false;
+
+        if (q) {
+          const haystack = [
+            item.name,
+            item.issuer,
+            item.domain,
+            item.classification,
+            item.type,
+            item.cost,
+            item.scope,
+            item.conditions,
+            ...(item.keywords || []),
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        for (const group of FILTER_CONFIG) {
+          const selected = activeFilters[group.key];
+          if (selected.length > 0 && !selected.includes(item[group.key])) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+    }
+
+    function sortEntries(entries) {
+      const mode = document.getElementById('sortSelect').value;
+      const copy = [...entries];
+      if (mode === 'fastest') {
+        copy.sort((a, b) => a.reviewDays - b.reviewDays);
+      } else if (mode === 'rank') {
+        copy.sort((a, b) => getRankScore(a.classification) - getRankScore(b.classification));
+      } else if (mode === 'name') {
+        copy.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      }
+      return copy;
+    }
+
+    function updateStats() {
+      const all = getAllEntries();
+      document.getElementById('totalCountBadge').textContent = all.length;
+      document.getElementById('favCountBadge').textContent = favorites.length;
+      document.getElementById('statFree').textContent = all.filter((i) => i.cost === 'مجاني بالكامل').length;
+      document.getElementById('statPaid').textContent = all.filter((i) => i.cost === 'مدفوع الرسوم').length;
+      document.getElementById('statConditional').textContent = all.filter((i) => i.cost === 'مجاني بشروط').length;
+      document.getElementById('statAsjp').textContent = all.filter((i) => i.scope === 'الجزائر - منصة ASJP').length;
+    }
+
+    function renderActiveChips() {
+      const chipsContainer = document.getElementById('activeChips');
+      const chips = [];
+
+      Object.entries(activeFilters).forEach(([key, vals]) => {
+        vals.forEach((v) => {
+          chips.push({ key, value: v });
+        });
+      });
+
+      const mobileBadge = document.getElementById('mobileFilterCount');
+      if (chips.length > 0) {
+        mobileBadge.textContent = chips.length;
+        mobileBadge.classList.remove('hidden');
+      } else {
+        mobileBadge.classList.add('hidden');
+      }
+
+      if (chips.length === 0) {
+        chipsContainer.classList.add('hidden');
+        chipsContainer.innerHTML = '';
+        return;
+      }
+
+      chipsContainer.classList.remove('hidden');
+      chipsContainer.classList.add('flex');
+      chipsContainer.innerHTML = chips
+        .map(
+          (c) => `
+        <button onclick="toggleFilter('${c.key}', '${escapeHtml(c.value)}'); renderFilterSidebar();" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-academic-800 text-xs font-semibold hover:bg-blue-100 transition">
+          <span>${escapeHtml(c.value)}</span>
+          <span class="text-blue-500 font-bold">×</span>
+        </button>
+      `
+        )
+        .join('');
+    }
+
+    function renderResults() {
+      updateStats();
+      renderActiveChips();
+
+      const baseAll = getAllEntries();
+      const filtered = sortEntries(getFilteredEntries());
+
+      document.getElementById('shownCount').textContent = filtered.length;
+      document.getElementById('allFilteredBaseCount').textContent =
+        viewMode === 'favorites' ? favorites.length : baseAll.length;
+
+      const grid = document.getElementById('resultsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item) => {
+          const costStyle = getCostStyle(item.cost);
+          const isFav = favorites.includes(item.id);
+          const isCompared = compareIds.includes(item.id);
+          const isCustom = item.isCustom === true;
+
+          return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col">
+            <div class="h-1.5 w-full ${costStyle.bar}"></div>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[11px] font-bold text-academic-700 bg-academic-50 px-2 py-0.5 rounded-md border border-academic-100">
+                      ${escapeHtml(item.scope)}
+                    </span>
+                    ${isCustom ? '<span class="text-[11px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">مضافة يدوياً</span>' : ''}
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    ${escapeHtml(item.name)}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                    ${escapeHtml(item.issuer)}
+                  </p>
+                </div>
+
+                <button
+                  onclick="toggleFavorite('${escapeHtml(item.id)}')"
+                  title="${isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}"
+                  class="p-2 rounded-xl border transition shrink-0 ${
+                    isFav
+                      ? 'bg-rose-50 border-rose-200 text-rose-600'
+                      : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-rose-500 hover:bg-rose-50'
+                  }"
+                >
+                  <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold border bg-indigo-50 text-indigo-800 border-indigo-200">
+                  ${escapeHtml(item.classification)}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold border ${costStyle.badge}">
+                  ${escapeHtml(item.cost)}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border bg-slate-100 text-slate-700 border-slate-200">
+                  ${escapeHtml(item.type)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100 mb-3">
+                <div class="flex items-center gap-1.5 text-slate-700">
+                  <svg class="w-4 h-4 text-academic-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>التحكيم: <strong>${item.reviewDays} يوماً</strong></span>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-700">
+                  <svg class="w-4 h-4 text-academic-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                  </svg>
+                  <span class="truncate" title="${escapeHtml(item.languagesList || item.language)}">${escapeHtml(item.language)}</span>
+                </div>
+                <div class="col-span-2 flex items-center gap-1.5 text-slate-700">
+                  <svg class="w-4 h-4 text-academic-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                  <span class="truncate">${escapeHtml(item.domain)}</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2" title="${escapeHtml(item.conditions)}">
+                <strong class="text-slate-700">الشروط والرسوم:</strong> ${escapeHtml(item.feeDetails ? item.feeDetails + ' — ' : '')}${escapeHtml(item.conditions)}
+              </p>
+
+              <div class="mt-auto pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                <a
+                  href="${escapeHtml(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-academic-700 hover:bg-academic-800 text-white text-xs font-bold transition"
+                >
+                  <span>الموقع / الإرسال</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+
+                <button
+                  onclick="openTemplateModal('${escapeHtml(item.id)}')"
+                  class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+                  title="معاينة وتحميل قالب النشر"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span>القالب</span>
+                </button>
+
+                <button
+                  onclick="toggleCompare('${escapeHtml(item.id)}')"
+                  class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border text-xs font-bold transition ${
+                    isCompared
+                      ? 'bg-emerald-600 border-emerald-600 text-white'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-academic-600 hover:text-academic-700'
+                  }"
+                >
+                  <span>${isCompared ? '✓ في المقارنة' : '+ مقارنة'}</span>
+                </button>
+
+                ${
+                  isCustom
+                    ? `<button onclick="deleteCustomEntry('${escapeHtml(item.id)}')" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="حذف هذه الإضافة">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </article>
+        `;
+        })
+        .join('');
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnAll = document.getElementById('btnViewAll');
+      const btnFav = document.getElementById('btnViewFav');
+
+      if (mode === 'all') {
+        btnAll.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white text-academic-900 shadow-sm';
+        btnFav.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5';
+      } else {
+        btnFav.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white text-academic-900 shadow-sm flex items-center gap-1.5';
+        btnAll.className = 'px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white/10 hover:bg-white/20 text-white border border-white/15';
+      }
+      renderResults();
+    }
+
+    function toggleFavorite(id) {
+      const idx = favorites.indexOf(id);
+      if (idx === -1) {
+        favorites.push(id);
+        showToast('تمت الإضافة إلى قائمة المفضلة');
+      } else {
+        favorites.splice(idx, 1);
+        showToast('تمت الإزالة من المفضلة');
+      }
+      saveFavorites();
+      renderResults();
+    }
+
+    function toggleCompare(id) {
+      const idx = compareIds.indexOf(id);
+      if (idx !== -1) {
+        compareIds.splice(idx, 1);
+      } else {
+        if (compareIds.length >= 3) {
+          showToast('يمكنك مقارنة 3 جهات نشر كحد أقصى في نفس الوقت.');
+          return;
+        }
+        compareIds.push(id);
+      }
+      renderCompareBar();
+      renderResults();
+    }
+
+    function clearCompare() {
+      compareIds = [];
+      renderCompareBar();
+      renderResults();
+    }
+
+    function renderCompareBar() {
+      const bar = document.getElementById('compareBar');
+      const countEl = document.getElementById('compareCount');
+      const chipsEl = document.getElementById('compareChips');
+      const openBtn = document.getElementById('openCompareBtn');
+
+      if (compareIds.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      countEl.textContent = compareIds.length;
+      openBtn.disabled = compareIds.length < 2;
+
+      const all = getAllEntries();
+      chipsEl.innerHTML = compareIds
+        .map((id) => {
+          const item = all.find((x) => x.id === id);
+          if (!item) return '';
+          return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-xs font-medium text-white">
+            <span class="max-w-[140px] truncate">${escapeHtml(item.name)}</span>
+            <button onclick="toggleCompare('${escapeHtml(id)}')" class="text-rose-300 hover:text-rose-100 font-bold">×</button>
+          </span>
+        `;
+        })
+        .join('');
+    }
+
+    function openCompareModal() {
+      if (compareIds.length < 2) return;
+      const all = getAllEntries();
+      const items = compareIds.map((id) => all.find((x) => x.id === id)).filter(Boolean);
+
+      const rows = [
+        { label: 'الجهة المصدرة', render: (i) => escapeHtml(i.issuer) },
+        { label: 'نوع النشر', render: (i) => escapeHtml(i.type) },
+        { label: 'النطاق الجغرافي', render: (i) => escapeHtml(i.scope) },
+        {
+          label: 'التصنيف الأكاديمي',
+          render: (i) => `<span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 font-bold text-xs">${escapeHtml(i.classification)}</span>`,
+        },
+        {
+          label: 'تكلفة النشر',
+          render: (i) => {
+            const st = getCostStyle(i.cost);
+            return `<span class="px-2.5 py-1 rounded-md border font-bold text-xs ${st.badge}">${escapeHtml(i.cost)}</span>`;
+          },
+        },
+        { label: 'تفاصيل الرسوم', render: (i) => escapeHtml(i.feeDetails || 'غير محدد') },
+        {
+          label: 'متوسط مدة التحكيم',
+          render: (i) => `<strong class="text-academic-800">${i.reviewDays} يوماً</strong>`,
+        },
+        { label: 'لغات النشر', render: (i) => escapeHtml(i.languagesList || i.language) },
+        { label: 'المجال المعرفي', render: (i) => escapeHtml(i.domain) },
+        { label: 'شروط القبول', render: (i) => `<span class="text-xs leading-relaxed">${escapeHtml(i.conditions)}</span>` },
+        {
+          label: 'الموقع الرسمي',
+          render: (i) =>
+            `<a href="${escapeHtml(i.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-bold text-xs">زيارة الرابط ↗</a>`,
+        },
+      ];
+
+      const html = `
+        <table class="w-full border-collapse text-sm text-right">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="p-3 border border-slate-200 font-bold text-slate-700 w-40">معيار المقارنة</th>
+              ${items
+                .map(
+                  (item) => `
+                <th class="p-3 border border-slate-200 font-extrabold text-academic-900 min-w-[200px]">
+                  ${escapeHtml(item.name)}
+                </th>
+              `
+                )
+                .join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (row) => `
+              <tr class="hover:bg-slate-50/70">
+                <td class="p-3 border border-slate-200 font-bold text-slate-600 bg-slate-50/60">${row.label}</td>
+                ${items.map((item) => `<td class="p-3 border border-slate-200 align-top">${row.render(item)}</td>`).join('')}
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById('compareTableContainer').innerHTML = html;
+      openModal('compareModal');
+    }
+
+    function openTemplateModal(id) {
+      const item = getAllEntries().find((x) => x.id === id);
+      if (!item) return;
+
+      document.getElementById('templateModalTitle').textContent = `قالب النشر: ${item.name}`;
+
+      const isBook = item.type === 'كتاب أكاديمي/جماعي';
+      const bodyHtml = isBook
+        ? `
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-academic-900">
+          <p class="font-bold mb-1">هيكل مقترح الكتاب الأكاديمي (Book Proposal)</p>
+          <p class="text-xs">مخصص لدار النشر: ${escapeHtml(item.name)} (${escapeHtml(item.issuer)})</p>
+        </div>
+        <ul class="list-disc pr-5 space-y-1.5 text-slate-700">
+          <li><strong>عنوان الكتاب المقترح:</strong> واضح ويعبر عن الإشكالية العلمية.</li>
+          <li><strong>معلومات المؤلف / المحرر:</strong> الرتبة العلمية، الانتماء المؤسسي، ORCID.</li>
+          <li><strong>ملخص تنفيذي (500 كلمة):</strong> أهداف الكتاب، إضافته العلمية، والجمهور المستهدف.</li>
+          <li><strong>فهرس الفصول المفصل:</strong> عناوين الفصول وملخص موجز لكل فصل.</li>
+          <li><strong>الشروط الخاصة:</strong> ${escapeHtml(item.conditions)}</li>
+        </ul>
+      `
+        : `
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-academic-900">
+          <p class="font-bold mb-1">قالب المقال / المداخلة العلمية (IMRAD)</p>
+          <p class="text-xs">مخصص لـ: ${escapeHtml(item.name)} (${escapeHtml(item.classification)})</p>
+        </div>
+        <ul class="list-disc pr-5 space-y-1.5 text-slate-700">
+          <li><strong>العنوان:</strong> بالعربية والإنجليزية (خط Traditional Arabic 16 غامق أو Times New Roman 14).</li>
+          <li><strong>بيانات الباحثين:</strong> الاسم الكامل، الرتبة، المخبر/الجامعة، البريد المهني.</li>
+          <li><strong>الملخص والكلمات المفتاحية:</strong> 150-250 كلمة + 5 كلمات مفتاحية (بلغتين).</li>
+          <li><strong>بنية المقال:</strong> مقدمة وإشكالية، الإطار المنهجي والدراسة الميدانية، النتائج ومناقشتها، خاتمة وتوصيات، قائمة المراجع (APA).</li>
+          <li><strong>ملاحظات القبول:</strong> ${escapeHtml(item.conditions)}</li>
+        </ul>
+      `;
+
+      document.getElementById('templateModalBody').innerHTML = bodyHtml;
+
+      const downloadBtn = document.getElementById('downloadTemplateBtn');
+      downloadBtn.onclick = () => downloadWordTemplate(item);
+
+      openModal('templateModal');
+    }
+
+    function downloadWordTemplate(item) {
+      const isBook = item.type === 'كتاب أكاديمي/جماعي';
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>قالب ${escapeHtml(item.name)}</title></head>
+        <body dir="rtl" style="font-family: 'Traditional Arabic', Arial, sans-serif; line-height: 1.6; padding: 24px;">
+          <h2 style="text-align:center; color:#0f2547;">قالب إرشادي للنشر في: ${escapeHtml(item.name)}</h2>
+          <p style="text-align:center; color:#475569;">الجهة المصدرة: ${escapeHtml(item.issuer)} | التصنيف: ${escapeHtml(item.classification)}</p>
+          <hr/>
+          ${
+            isBook
+              ? `
+            <h3>1. عنوان الكتاب المقترح (بالعربية / الإنجليزية)</h3>
+            <p>[اكتب العنوان هنا]</p>
+            <h3>2. بيانات المؤلف / المنسق العلمي</h3>
+            <p>الاسم واللقب: ... | الرتبة: ... | الجامعة/المؤسسة: ... | البريد الإلكتروني: ...</p>
+            <h3>3. ملخص الكتاب وأهميته العلمية</h3>
+            <p>[اكتب ملخصاً من 300 إلى 500 كلمة]</p>
+            <h3>4. خطة وفصول الكتاب</h3>
+            <p>الفصل الأول: ...<br/>الفصل الثاني: ...</p>
+          `
+              : `
+            <h1 style="text-align:center;">[عنوان البحث باللغة العربية]</h1>
+            <h2 style="text-align:center; direction:ltr;">[Article Title in English]</h2>
+            <p style="text-align:center;"><strong>الباحث الأول:</strong> الاسم واللقب، الجامعة، البريد الإلكتروني</p>
+            <h3>الملخص (Abstract):</h3>
+            <p>[اكتب ملخصاً لا يتجاوز 250 كلمة يوضح الإشكالية، المنهج، وأهم النتائج]</p>
+            <p><strong>الكلمات المفتاحية:</strong> كلمة 1؛ كلمة 2؛ كلمة 3؛ كلمة 4؛ كلمة 5.</p>
+            <h3>1. مقدمة</h3>
+            <p>[نص المقدمة والإشكالية والفرضيات...]</p>
+            <h3>2. المنهجية والأدوات</h3>
+            <p>[وصف العينة، الأدوات الإحصائية أو المنهجية المتبعة...]</p>
+            <h3>3. عرض النتائج ومناقشتها</h3>
+            <p>[تحليل النتائج وربطها بالدراسات السابقة...]</p>
+            <h3>4. الخاتمة</h3>
+            <p>[أهم الاستنتاجات والتوصيات...]</p>
+            <h3>قائمة المراجع (APA)</h3>
+            <p>[رتب المراجع أبجدياً...]</p>
+          `
+          }
+          <hr/>
+          <p style="font-size:12px; color:#64748b;">شروط الجهة: ${escapeHtml(item.conditions)}</p>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Template-${item.id}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل قالب النشر بصيغة Word (.doc)');
+    }
+
+    function openAddModal() {
+      document.getElementById('addEntryForm').reset();
+      openModal('addModal');
+    }
+
+    function handleAddEntry(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+
+      const newEntry = {
+        id: 'custom-' + Date.now(),
+        isCustom: true,
+        name: fd.get('name').trim(),
+        issuer: fd.get('issuer').trim(),
+        type: fd.get('type'),
+        cost: fd.get('cost'),
+        feeDetails: fd.get('feeDetails').trim() || (fd.get('cost') === 'مجاني بالكامل' ? 'مجاني (0 دج)' : 'يرجى مراجعة الموقع'),
+        classification: fd.get('classification'),
+        domain: fd.get('domain'),
+        language: fd.get('language'),
+        languagesList: fd.get('language'),
+        scope: fd.get('scope'),
+        reviewDays: parseInt(fd.get('reviewDays'), 10) || 45,
+        url: fd.get('url').trim(),
+        conditions: fd.get('conditions').trim() || 'التزام بقالب النشر الرسمي وأخلاقيات البحث العلمي.',
+        keywords: (fd.get('keywords') || '')
+          .split(',')
+          .map((k) => k.trim())
+          .filter(Boolean),
+      };
+
+      customEntries.unshift(newEntry);
+      saveCustomEntries();
+      closeModal('addModal');
+      showToast('تمت إضافة الجهة الجديدة وحفظها في متصفحك!');
+      renderResults();
+    }
+
+    function deleteCustomEntry(id) {
+      customEntries = customEntries.filter((x) => x.id !== id);
+      favorites = favorites.filter((fid) => fid !== id);
+      compareIds = compareIds.filter((cid) => cid !== id);
+      saveCustomEntries();
+      saveFavorites();
+      renderCompareBar();
+      renderResults();
+      showToast('تم حذف الجهة المضافة');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderResults();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderResults();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['compareModal', 'templateModal', 'addModal'].forEach(closeModal);
+      }
+    });
+
+    renderFilterSidebar();
+    renderResults();
+    renderCompareBar();
+  </script>
+</body>
+</html>
